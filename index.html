@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090c10">
+<title>Scientific Notation | TM Studio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #090c10;
+  --panel: #11161d;
+  --border: #252e38;
+  --silver: #dce5ed;
+  --muted: #788592;
+  --cyan: #51d9e8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%, #172631 0%, transparent 55%),
+    var(--bg);
+  color: var(--silver);
+  font-family: 'Vazirmatn', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.container {
+  width: 100%;
+  max-width: 580px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.brand {
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: var(--cyan);
+  direction: ltr;
+  font-weight: 600;
+}
+
+.header h1 {
+  font-size: clamp(25px, 6vw, 36px);
+  font-weight: 700;
+  margin-top: 20px;
+  letter-spacing: -1px;
+}
+
+.header p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 9px;
+}
+
+.card {
+  background: linear-gradient(145deg, #151c24, #0e1319);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 25px 80px #0008;
+}
+
+.label {
+  font-size: 13px;
+  color: #aab6c1;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.input-box {
+  display: flex;
+  align-items: center;
+  background: #090e14;
+  border: 1px solid #303c48;
+  border-radius: 12px;
+  transition: .25s;
+  overflow: hidden;
+}
+
+.input-box:focus-within {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px #51d9e815;
+}
+
+input {
+  width: 100%;
+  padding: 17px;
+  background: transparent;
+  color: white;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 20px;
+  direction: ltr;
+  text-align: left;
+}
+
+input::placeholder {
+  color: #52606d;
+}
+
+.clear {
+  border: none;
+  background: transparent;
+  color: #71808d;
+  font-size: 20px;
+  padding: 12px 17px;
+  cursor: pointer;
+}
+
+.convert {
+  width: 100%;
+  margin-top: 18px;
+  padding: 15px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(110deg, #dce8ed, #86a6b1);
+  color: #091117;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.convert:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+.result {
+  margin-top: 25px;
+  background: #090f15;
+  border: 1px solid #263a43;
+  border-radius: 15px;
+  padding: 22px 15px;
+  text-align: center;
+  display: none;
+  animation: appear .3s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result-title {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 19px;
+}
+
+.math {
+  direction: ltr;
+  font-family: Georgia, serif;
+  font-size: clamp(27px, 7vw, 39px);
+  font-weight: 500;
+  color: #effaff;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+}
+
+.math .times {
+  color: var(--cyan);
+  padding: 0 7px;
+}
+
+.math sup {
+  color: var(--cyan);
+  font-size: .55em;
+  vertical-align: super;
+}
+
+.copy {
+  margin-top: 20px;
+  background: #18252e;
+  color: #c7eaf0;
+  border: 1px solid #304650;
+  border-radius: 8px;
+  padding: 9px 22px;
+  font-family: inherit;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.copy:hover {
+  background: #203642;
+}
+
+.error {
+  display: none;
+  color: #ff7777;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.steps {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #252e38;
+  display: none;
+}
+
+.steps h3 {
+  font-size: 13px;
+  color: #b7c7d2;
+  margin-bottom: 12px;
+}
+
+.steps p {
+  font-size: 13px;
+  color: var(--muted);
+  direction: rtl;
+  line-height: 2.2;
+}
+
+.steps strong {
+  color: var(--cyan);
+  direction: ltr;
+  display: inline-block;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 27px;
+  color: #596671;
+  font-size: 11px;
+  direction: ltr;
+  letter-spacing: 2px;
+}
+
+.examples {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.examples button {
+  background: #141c24;
+  border: 1px solid #27333e;
+  color: #a9bac5;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.examples button:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <header class="header">
+    <div class="brand">TM STUDIO</div>
+    <h1>نماد علمی اعداد</h1>
+    <p>تبدیل دقیق اعداد به نمایش استاندارد علمی</p>
+  </header>
+
+  <main class="card">
+
+    <label class="label" for="number">عدد مورد نظر را وارد کنید</label>
+
+    <div class="input-box">
+      <input
+        id="number"
+        type="text"
+        inputmode="decimal"
+        placeholder="مثلاً 3780000"
+        autocomplete="off"
+      >
+      <button class="clear" onclick="clearInput()" aria-label="پاک کردن">×</button>
+    </div>
+
+    <div class="error" id="error">
+      لطفاً یک عدد معتبر وارد کنید.
+    </div>
+
+    <button class="convert" onclick="convertNumber()">
+      تبدیل به نماد علمی
+    </button>
+
+    <div class="examples">
+      <button onclick="example('3780000')">3,780,000</button>
+      <button onclick="example('0.00206')">0.00206</button>
+      <button onclick="example('-125000')">-125,000</button>
+    </div>
+
+    <section class="result" id="result">
+
+      <div class="result-title">خروجی نماد علمی</div>
+
+      <div class="math" id="math"></div>
+
+      <button class="copy" onclick="copyResult()" id="copyBtn">
+        کپی نتیجه
+      </button>
+
+    </section>
+
+    <section class="steps" id="steps">
+      <h3>مراحل تبدیل</h3>
+      <p id="stepText"></p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    PRECISION • SIMPLICITY • SCIENCE
+    <br><br>
+    © TM STUDIO
+  </footer>
+
+</div>
+
+<script>
+
+let copyText = '';
+
+const superscript = {
+  '-': '⁻',
+  '0': '⁰',
+  '1': '¹',
+  '2': '²',
+  '3': '³',
+  '4': '⁴',
+  '5': '⁵',
+  '6': '⁶',
+  '7': '⁷',
+  '8': '⁸',
+  '9': '⁹'
+};
+
+function normalizeNumber(value) {
+
+  return value
+    .replace(/[۰-۹]/g, d =>
+      String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+    )
+    .replace(/[٠-٩]/g, d =>
+      String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+    )
+    .replace(/[−–]/g, '-')
+    .replace(/[٬,]/g, '')
+    .replace(/٫/g, '.')
+    .replace(/\//g, '.')
+    .trim();
+
+}
+
+function convertNumber() {
+
+  const raw = document.getElementById('number').value;
+  const error = document.getElementById('error');
+  const result = document.getElementById('result');
+  const steps = document.getElementById('steps');
+
+  const value = normalizeNumber(raw);
+
+  error.style.display = 'none';
+  result.style.display = 'none';
+  steps.style.display = 'none';
+
+  if (
+    !value ||
+    !/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(value)
+  ) {
+    error.style.display = 'block';
+    return;
+  }
+
+  const number = Number(value);
+
+  if (!Number.isFinite(number)) {
+    error.style.display = 'block';
+    return;
+  }
+
+  if (number === 0) {
+    document.getElementById('math').textContent = '0';
+    copyText = '0';
+    document.getElementById('stepText').innerHTML =
+      'عدد صفر در نماد علمی به شکل <strong>0</strong> نوشته می‌شود.';
+
+    result.style.display = 'block';
+    steps.style.display = 'block';
+    return;
+  }
+
+  // تبدیل به نماد علمی
+  let [coefficient, exponent] = number.toExponential().split('e');
+
+  exponent = Number(exponent);
+
+  // حذف صفرهای غیرضروری
+  coefficient = coefficient.replace(/\.?0+$/, '');
+
+  // ساخت توان بالانویس
+  const power = String(exponent)
+    .split('')
+    .map(char => superscript[char] || char)
+    .join('');
+
+  // نمایش ریاضی
+  document.getElementById('math').innerHTML =
+    `${coefficient}<span class="times">×</span>10<sup>${power}</sup>`;
+
+  // متن قابل کپی
+  copyText = `${coefficient} × 10${power}`;
+
+  // مراحل تبدیل
+  document.getElementById('stepText').innerHTML =
+    `ضریب: <strong>${coefficient}</strong><br>` +
+    `توان عدد ۱۰: <strong>${exponent}</strong><br>` +
+    `نتیجه نهایی: <strong>${copyText}</strong>`;
+
+  result.style.display = 'block';
+  steps.style.display = 'block';
+
+}
+
+function clearInput() {
+  document.getElementById('number').value = '';
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('steps').style.display = 'none';
+  document.getElementById('error').style.display = 'none';
+}
+
+function example(value) {
+  document.getElementById('number').value = value;
+  convertNumber();
+}
+
+async function copyResult() {
+  try {
+    await navigator.clipboard.writeText(copyText);
+    document.getElementById('copyBtn').textContent = 'کپی شد ✓';
+    setTimeout(() => {
+      document.getElementById('copyBtn').textContent = 'کپی نتیجه';
+    }, 1500);
+  } catch {
+    document.getElementById('copyBtn').textContent = 'کپی ناموفق بود';
+  }
+}
+
+document.getElementById('number').addEventListener('keydown', e => {
+  if (e.key === 'Enter') convertNumber();
+});
+
+</script>
+
+</body>
+</html>
